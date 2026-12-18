@@ -1,82 +1,178 @@
 # AI Exam Proctoring System
 
-A local desktop application that displays webcam face tracking and estimates
-head orientation. It is an observation aid: looking in a particular direction
-does **not** prove cheating, and alerts are only potential review events.
+A Python-based desktop application for real-time webcam face tracking, head-pose estimation, movement monitoring, gadget detection and audio alerts.
 
-## Requirements
+This application is an observation aid. Looking in a particular direction does **not** prove cheating. All alerts should be reviewed in context.
 
-- Python 3.10-3.12 (the pinned MediaPipe release provides wheels for these versions)
-- A webcam and permission for desktop applications to access it
-- Tkinter (included with most standard Python installations)
+## Features
 
-## Install
+- Real-time face tracking
+- Head movement and head-pose estimation
+- Face position monitoring
+- Phone and gadget detection
+- Live camera dashboard
+- Audio and voice alerts
+- Movement snapshots
+- Local processing and privacy-focused design
 
-Open a terminal in this folder and install the dependencies:
+## System Requirements
 
-```powershell
-python -m pip install -r requirements.txt
+Before installation, make sure you have:
+
+- Windows 10/11 (64-bit)
+- Python 3.10–3.12
+- Git
+- Webcam
+- Internet connection for initial model download
+- Working microphone/camera permissions are not required for basic camera detection; a webcam is required.
+
+**Recommended:** Python 3.10.11
+
+Python 3.14 is not currently supported with the pinned MediaPipe dependency.
+
+## Technologies & Dependencies
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| OpenCV | Camera access and image processing |
+| MediaPipe | Face and hand tracking |
+| NumPy | Numerical operations |
+| Tkinter | Desktop graphical interface |
+| Windows Speech | Voice announcements |
+
+All Python dependencies are listed in `requirements.txt`.
+
+## Installation
+
+### Step 1: Clone Repository
+
+```bash
+git clone https://github.com/muzamilmeerdev/AI_Face_Movement.git
 ```
 
-On Windows, if Tkinter is unavailable, install or repair Python with the
-**Tcl/Tk and IDLE** optional feature enabled.
+### Step 2: Open Project Folder
 
-## Run
+```bash
+cd AI_Face_Movement
+```
+
+### Step 3: Create Virtual Environment
+
+```bash
+py -3.10 -m venv .venv
+```
+
+### Step 4: Activate Virtual Environment
+
+Windows PowerShell:
 
 ```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Step 5: Upgrade pip
+
+```bash
+python -m pip install --upgrade pip
+```
+
+### Step 6: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## Run Application
+
+Start the application:
+
+```bash
 python main.py
 ```
 
-The camera calibrates the face position and head pose from its first 30 frames;
-keep your face steady briefly while the HUD shows calibration progress. It then
-tracks head turns and face shifts in the camera frame. The default head-turn
-thresholds are 10 degrees yaw and 8 degrees pitch; a movement is recorded after
-it remains stable for 0.4 seconds. Face shifts are detected at about 8% of the
-face-box width or height and the position baseline recenters after a captured
-shift. Threshold changes can be applied live while the camera is running. Use
-the `Sound: ON/OFF` control to mute or restore tones and spoken announcements.
-The camera and MediaPipe processing run on a background thread. Stop the
-camera or close the window to end the session.
+Keep your face steady during the initial camera calibration.
 
-The first camera start downloads the local MediaPipe object-detection model.
-Internet is needed for that one-time download. Speech alerts use the installed
-Windows voice and run offline.
+## Application Behavior
 
-## Privacy and interpretation
+- The camera calibrates face position and head pose using its first 30 frames.
+- Default head-turn thresholds are 10 degrees yaw and 8 degrees pitch.
+- Movement is recorded after remaining stable for 0.4 seconds.
+- Face shifts are detected relative to the face-box dimensions.
+- Sound controls allow alerts to be muted or restored.
+- Camera processing runs on a background thread.
+- The first camera start downloads the local MediaPipe object-detection model.
 
-- Frames are processed locally and are not uploaded.
+## Privacy & Security
+
+- Frames are processed locally.
+- Video is not uploaded to a server.
 - The application does not record video.
-- Direction alerts play an asynchronous warning sound; repeated movement
-  events escalate to a different critical sound. A notification sounds once
-  when the face is lost and will not repeat until the face returns.
-- Face and hand tracking use stricter confidence thresholds; gadget scans run
-  more frequently with a higher object-confidence cutoff. Good lighting and a
-  clear camera view still matter, and detections can be wrong.
-- Stable direction changes, including looking straight, and common gadgets held
-  near a detected hand are announced with speech. Each direction is spoken once
-  with an alert sound at the same stable change, including straight. Supported
-  COCO gadget labels include phone, laptop, mouse, keyboard, and remote.
-- The live feed and movement snapshots show only the face outline; eye and lip
-  contours are not drawn.
-- Alerts use custom synthesized alarm sounds with a different cue per event.
-  Their perceived loudness depends on the computer's Windows sound level and
-  connected speakers.
-- Movement and gadget snapshots have a side panel showing the alert name and
-  detected direction, and are saved in the local `captures/` folder.
-- Movement history remains in memory only until the application is closed.
-- Head direction is not evidence of intent or misconduct. Consider context,
-  accessibility needs, camera placement, and technical limitations before any
-  review.
+- Movement snapshots are stored locally in `captures/`.
+- Movement history remains in memory until the application closes.
 
-## Project files
+## Project Structure
 
-- `main.py` - application entry point
-- `dashboard.py` - Tkinter dark dashboard and controls
-- `camera.py` - background webcam capture and session state
-- `face_detector.py` - MediaPipe face detection and face-outline tracking
-- `gadget_detector.py` - local gadget and hand detection
-- `head_pose.py` - OpenCV head-pose estimation and direction thresholds
-- `alert_system.py` - in-memory event history and cooldown
-- `sound_alerts.py` - asynchronous Windows sound alerts
-- `snapshot_store.py` - local still-image storage for direction alerts
-- `tests/` - focused unit tests
+```text
+AI_Face_Movement/
+│
+├── tests/
+│
+├── main.py
+├── dashboard.py
+├── camera.py
+├── face_detector.py
+├── gadget_detector.py
+├── head_pose.py
+├── alert_system.py
+├── sound_alerts.py
+├── snapshot_store.py
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+## Troubleshooting
+
+**MediaPipe installation error**
+
+Make sure you are using Python 3.10–3.12.
+
+Check your Python version:
+
+```bash
+python --version
+```
+
+**Camera not working**
+
+- Check camera permissions.
+- Close other applications using the webcam.
+- Ensure a webcam is connected.
+
+**Tkinter not available**
+
+Install or repair Python with Tcl/Tk and IDLE enabled.
+
+**Missing dependencies**
+
+Run:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Disclaimer
+
+This project is developed for educational and experimental purposes.
+
+Head direction, face movement and gadget detections are not proof of cheating or misconduct. False detections can occur due to lighting, camera positioning, accessibility needs and technical limitations.
+
+## Developer
+
+**Muzamil Ahmad Mir**
+
+GitHub: [@muzamilmeerdev](https://github.com/muzamilmeerdev)
+
+Project Repository: [AI_Face_Movement](https://github.com/muzamilmeerdev/AI_Face_Movement)
